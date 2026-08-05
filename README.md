@@ -72,7 +72,11 @@ Le parcours MVP est opérationnel :
 4. la fonction SQL `create_request_with_conversation` crée atomiquement la demande, la conversation et le premier message ;
 5. le client suit ses demandes dans `/compte/demandes` et échange dans `/compte/conversations/[id]`.
 
-La fonction SQL utilise les droits de l’appelant (`SECURITY INVOKER`) et reste inaccessible au rôle anonyme.
+La fonction SQL utilise les droits de l’appelant (`SECURITY INVOKER`) et reste inaccessible au rôle anonyme. Un client authentifié peut créer et consulter ses demandes et conversations, mais ne peut ni les supprimer ni modifier leur statut ; ces opérations seront réservées au futur espace équipe.
+
+## Profil client
+
+La page `/compte/profil` permet au client connecté de maintenir son nom, son téléphone, son organisation et son type de profil. La mise à jour est soumise aux politiques RLS : chaque utilisateur ne peut modifier que son propre profil.
 
 ## Commandes de vérification
 
