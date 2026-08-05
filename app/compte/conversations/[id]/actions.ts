@@ -11,7 +11,7 @@ export async function sendMessage(formData: FormData) {
   const body = String(formData.get("body") ?? "").trim();
   if (!uuidPattern.test(conversationId) || body.length < 1 || body.length > 10000) redirect("/compte/conversations");
 
-  const { supabase, user } = await requireUser();
+  const { supabase, user } = await requireUser(`/compte/conversations/${conversationId}`);
   const { error } = await supabase.from("conversation_messages").insert({ conversation_id: conversationId, author_id: user.id, body });
   if (error) redirect(`/compte/conversations/${conversationId}?error=${encodeURIComponent("Le message n’a pas pu être envoyé.")}`);
 

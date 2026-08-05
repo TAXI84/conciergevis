@@ -9,9 +9,10 @@ const urgencies = new Set(["low", "normal", "high", "urgent"]);
 const contactPreferences = new Set(["email", "phone", "whatsapp"]);
 
 export async function createRequest(formData: FormData) {
-  const { supabase } = await requireUser();
   const profileValue = String(formData.get("profileType") ?? "");
   const serviceSlug = String(formData.get("serviceSlug") ?? "");
+  const returnToSimulation = `/simulation?profile=${encodeURIComponent(profileValue)}&service=${encodeURIComponent(serviceSlug)}`;
+  const { supabase } = await requireUser(returnToSimulation);
   const title = String(formData.get("title") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
   const urgency = String(formData.get("urgency") ?? "normal");
