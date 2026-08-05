@@ -123,37 +123,46 @@ export type Database = {
       }
       requests: {
         Row: {
+          contact_preference: string
           created_at: string
           customer_id: string
           description: string | null
+          details: Json
           id: string
           profile_type: Database["public"]["Enums"]["customer_profile_type"]
           service_slug: string | null
           status: Database["public"]["Enums"]["request_status"]
           title: string
           updated_at: string
+          urgency: string
         }
         Insert: {
+          contact_preference?: string
           created_at?: string
           customer_id: string
           description?: string | null
+          details?: Json
           id?: string
           profile_type: Database["public"]["Enums"]["customer_profile_type"]
           service_slug?: string | null
           status?: Database["public"]["Enums"]["request_status"]
           title: string
           updated_at?: string
+          urgency?: string
         }
         Update: {
+          contact_preference?: string
           created_at?: string
           customer_id?: string
           description?: string | null
+          details?: Json
           id?: string
           profile_type?: Database["public"]["Enums"]["customer_profile_type"]
           service_slug?: string | null
           status?: Database["public"]["Enums"]["request_status"]
           title?: string
           updated_at?: string
+          urgency?: string
         }
         Relationships: [
           {
@@ -170,7 +179,21 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      create_request_with_conversation: {
+        Args: {
+          p_contact_preference?: string
+          p_description: string
+          p_details?: Json
+          p_profile_type: Database["public"]["Enums"]["customer_profile_type"]
+          p_service_slug: string
+          p_title: string
+          p_urgency?: string
+        }
+        Returns: {
+          conversation_id: string
+          request_id: string
+        }[]
+      }
     }
     Enums: {
       conversation_status: "open" | "pending" | "resolved" | "closed"
