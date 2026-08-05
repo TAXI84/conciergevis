@@ -62,6 +62,18 @@ npx supabase migration list --local
 
 Les types de base générés sont versionnés dans `types/database.ts`.
 
+## Parcours de demande
+
+Le parcours MVP est opérationnel :
+
+1. le client choisit un service ou ouvre `/simulation` ;
+2. il décrit son besoin, son urgence, son lieu et son canal de contact ;
+3. une Server Action valide les champs et confirme l’utilisateur ;
+4. la fonction SQL `create_request_with_conversation` crée atomiquement la demande, la conversation et le premier message ;
+5. le client suit ses demandes dans `/compte/demandes` et échange dans `/compte/conversations/[id]`.
+
+La fonction SQL utilise les droits de l’appelant (`SECURITY INVOKER`) et reste inaccessible au rôle anonyme.
+
 ## Commandes de vérification
 
 ```bash
