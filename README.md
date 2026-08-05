@@ -38,6 +38,30 @@ Ouvrez ensuite [http://localhost:3000](http://localhost:3000).
 
 Copiez `.env.example` vers `.env.local` et renseignez les valeurs localement. Les fichiers `.env*` réels restent ignorés par Git.
 
+Pour un nouveau projet Supabase, utilisez la clé **publishable** moderne dans `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Ne placez jamais une clé secrète ou `service_role` dans une variable `NEXT_PUBLIC_*`.
+
+## Supabase et authentification
+
+Le projet utilise `@supabase/ssr` pour partager les sessions entre le navigateur et les Server Components :
+
+- `lib/supabase/client.ts` crée le client navigateur ;
+- `lib/supabase/server.ts` crée un client serveur par requête ;
+- `proxy.ts` rafraîchit et valide les sessions via `getClaims()` ;
+- les pages `/compte/**` confirment l’utilisateur auprès de Supabase avant d’afficher des données ;
+- `/auth/confirm` traite les confirmations email PKCE ;
+- `/auth/signout` termine la session.
+
+La migration initiale se trouve dans `supabase/migrations/`. Elle crée les profils, demandes, conversations et messages avec RLS activée et des politiques limitées au propriétaire.
+
+Commandes Supabase utiles :
+
+```bash
+npx supabase --version
+npx supabase migration list --local
+```
+
+Les types de base générés sont versionnés dans `types/database.ts`.
+
 ## Commandes de vérification
 
 ```bash
@@ -66,4 +90,4 @@ supabase/            Futurs fichiers Supabase (migrations, fonctions)
 types/               Types métier partagés
 ```
 
-Les routes initiales couvrent l’accueil, les services, le simulateur, le contact, l’authentification et l’espace compte. Les fonctions métier et la connexion à un projet Supabase seront ajoutées progressivement.
+Les routes initiales couvrent l’accueil, les services, le simulateur, le contact, l’authentification et l’espace compte. Les formulaires métier et l’interface détaillée des conversations seront ajoutés progressivement.
