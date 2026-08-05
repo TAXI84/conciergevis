@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/container";
+import { createClient } from "@/lib/supabase/server";
 
 const navigation = [
   { href: "/services", label: "Services" },
@@ -8,7 +9,12 @@ const navigation = [
   { href: "/compte", label: "Mon compte" },
 ];
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur">
       <Container className="flex min-h-18 items-center justify-between gap-6 py-3">
@@ -23,9 +29,17 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <Link href="/connexion" className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-teal-700 hover:text-teal-700">
-          Connexion
-        </Link>
+        {user ? (
+          <form action="/auth/signout" method="post">
+            <button className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-teal-700 hover:text-teal-700">
+              Se déconnecter
+            </button>
+          </form>
+        ) : (
+          <Link href="/connexion" className="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:border-teal-700 hover:text-teal-700">
+            Connexion
+          </Link>
+        )}
       </Container>
       <nav aria-label="Navigation mobile" className="overflow-x-auto border-t border-slate-100 px-5 py-3 md:hidden">
         <div className="flex min-w-max gap-5">
