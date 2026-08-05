@@ -51,6 +51,8 @@ Le projet utilise `@supabase/ssr` pour partager les sessions entre le navigateur
 - `/auth/confirm` traite les confirmations email PKCE ;
 - `/auth/signout` termine la session.
 
+La récupération de mot de passe utilise `/mot-de-passe-oublie`, puis `/reinitialiser-mot-de-passe` après la validation du lien. En production, configurez l’URL de votre site et les URL de redirection correspondantes dans Supabase Auth, ainsi qu’un SMTP personnalisé : le service email par défaut est limité et ne convient pas à la production.
+
 La migration initiale se trouve dans `supabase/migrations/`. Elle crée les profils, demandes, conversations et messages avec RLS activée et des politiques limitées au propriétaire.
 
 Commandes Supabase utiles :
