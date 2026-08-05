@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 type ProfilePageProps = { searchParams: Promise<{ error?: string; message?: string }> };
 
 export default async function ProfilePage({ searchParams }: ProfilePageProps) {
-  const [{ error, message }, { supabase, user }] = await Promise.all([searchParams, requireUser()]);
+  const [{ error, message }, { supabase, user }] = await Promise.all([searchParams, requireUser("/compte/profil")]);
   const { data: profile } = await supabase
     .from("profiles")
     .select("full_name, company_name, phone, profile_type")

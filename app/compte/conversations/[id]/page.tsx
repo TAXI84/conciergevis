@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export default async function ConversationPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ created?: string; sent?: string; error?: string }> }) {
   const { id } = await params;
   const feedback = await searchParams;
-  const { supabase, user } = await requireUser();
+  const { supabase, user } = await requireUser(`/compte/conversations/${id}`);
   const { data: conversation } = await supabase.from("conversations").select("id, subject, status, updated_at, conversation_messages(id, body, created_at, author_id)").eq("id", id).eq("customer_id", user.id).order("created_at", { referencedTable: "conversation_messages", ascending: true }).single();
   if (!conversation) notFound();
 
