@@ -78,6 +78,21 @@ La fonction SQL utilise les droits de l’appelant (`SECURITY INVOKER`) et reste
 
 La page `/compte/profil` permet au client connecté de maintenir son nom, son téléphone, son organisation et son type de profil. La mise à jour est soumise aux politiques RLS : chaque utilisateur ne peut modifier que son propre profil.
 
+## Espace équipe
+
+La route `/equipe` permet aux membres de l’équipe de consulter les demandes, de mettre à jour leur statut et de répondre aux clients. Elle dépend de la migration `staff_operations_access` et reste fermée à tous les autres comptes grâce aux politiques RLS.
+
+Pour activer le premier administrateur après application de la migration, créez d’abord son compte via `/inscription`, puis exécutez dans l’éditeur SQL Supabase en remplaçant l’adresse :
+
+```sql
+insert into public.staff_users (user_id, role)
+select id, 'admin'
+from auth.users
+where email = 'administrateur@votre-domaine.fr';
+```
+
+Ne donnez jamais de rôle équipe depuis le navigateur, et ne placez jamais de clé `service_role` dans l’application.
+
 ## Commandes de vérification
 
 ```bash
