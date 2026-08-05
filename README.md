@@ -103,6 +103,20 @@ npm run build
 npm run start
 ```
 
+## Checklist de déploiement
+
+Avant la première mise en production :
+
+1. créez le projet de déploiement Next.js et configurez les quatre variables présentes dans `.env.example` ;
+2. dans **Supabase Auth → URL Configuration**, renseignez l’URL de production comme *Site URL* et ajoutez les redirections `https://votre-domaine/auth/confirm` ;
+3. configurez un SMTP transactionnel dans Supabase Auth pour les confirmations d’inscription et la récupération de mot de passe ;
+4. appliquez les migrations versionnées dans `supabase/migrations/`, puis contrôlez les avis de sécurité Supabase ;
+5. créez le premier compte interne, puis attribuez-lui le rôle `admin` selon la procédure de la section **Espace équipe** ;
+6. ouvrez les Pull Requests dans l’ordre de leurs dépendances, attendez la CI verte et fusionnez-les une par une ;
+7. effectuez un parcours réel : inscription, confirmation email, simulation, conversation, récupération de mot de passe et traitement d’une demande dans `/equipe`.
+
+Ne configurez jamais de clé `service_role` dans le projet de déploiement ni dans une variable `NEXT_PUBLIC_*`.
+
 ## Stack
 
 - Next.js avec App Router
