@@ -22,6 +22,7 @@ export default async function ConnexionPage({ searchParams }: { searchParams: Pr
             <AuthField label="Adresse email" name="email" type="email" autoComplete="email" />
             <AuthField label="Mot de passe" name="password" type="password" autoComplete="current-password" minLength={8} />
           </AuthForm>
+          <Link href="/mot-de-passe-oublie" className="mt-5 inline-flex text-sm font-semibold text-teal-700">Mot de passe oublié ?</Link>
           <Link href={`/inscription?next=${encodeURIComponent(safeNext)}`} className="mt-6 inline-flex font-semibold text-teal-700">Créer un compte →</Link>
         </div>
       </Container>

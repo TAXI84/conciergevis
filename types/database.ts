@@ -121,6 +121,24 @@ export type Database = {
         }
         Relationships: []
       }
+      staff_users: {
+        Row: {
+          created_at: string
+          role: Database["public"]["Enums"]["staff_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          role?: Database["public"]["Enums"]["staff_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          role?: Database["public"]["Enums"]["staff_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       requests: {
         Row: {
           contact_preference: string
@@ -204,6 +222,7 @@ export type Database = {
         | "in_progress"
         | "completed"
         | "cancelled"
+      staff_role: "admin" | "advisor"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -340,6 +359,7 @@ export const Constants = {
         "completed",
         "cancelled",
       ],
+      staff_role: ["admin", "advisor"],
     },
   },
 } as const
